@@ -51,7 +51,8 @@ SELECT
     r.dispatch_datetime
 FROM public."Correspondence" c
 JOIN public."Reception" r ON r.tracking_number = c.tracking_number
-WHERE r.dispatch_datetime - r.acceptance_datetime > INTERVAL '7 days';
+WHERE correspondence_type_code = 2
+      AND r.dispatch_datetime - r.acceptance_datetime > INTERVAL '7 days';
 
 -- 5. В созданной таблице убрать отметку об оплате для всех посылок, если для оплаты итоговой стоимости требуется сдача с купюр номиналом 50, 100 и 200 рублей.
 UPDATE public."CorrespondenceMismatch"
